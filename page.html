@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GymColombia - Plataforma de Gestión para Gimnasios</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        color: #2c3e50;
+        line-height: 1.8;
+        background: #ffffff;
+      }
+
+      header {
+        background: #ffffff;
+        border-bottom: 1px solid #e8e8e8;
+        padding: 20px 0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: 600;
+        color: #4a90e2;
+        letter-spacing: -0.5px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 40px;
+      }
+
+      .nav-links a {
+        color: #5a6c7d;
+        text-decoration: none;
+        font-size: 15px;
+        transition: color 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: #4a90e2;
+      }
+
+      .hero {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 120px 40px 100px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+      }
+
+      .hero-content h1 {
+        font-size: 48px;
+        font-weight: 700;
+        color: #1a1a1a;
+        line-height: 1.2;
+        margin-bottom: 24px;
+        letter-spacing: -1px;
+      }
+
+      .hero-content p {
+        font-size: 20px;
+        color: #5a6c7d;
+        margin-bottom: 40px;
+        line-height: 1.6;
+      }
+
+      .cta-group {
+        display: flex;
+        gap: 16px;
+      }
+
+      .btn {
+        padding: 14px 32px;
+        font-size: 16px;
+        border-radius: 6px;
+        text-decoration: none;
+        transition: all 0.3s;
+        font-weight: 500;
+        display: inline-block;
+      }
+
+      .btn-primary {
+        background: #4a90e2;
+        color: white;
+        border: 2px solid #4a90e2;
+      }
+
+      .btn-primary:hover {
+        background: #357abd;
+        border-color: #357abd;
+      }
+
+      .btn-secondary {
+        background: white;
+        color: #4a90e2;
+        border: 2px solid #4a90e2;
+      }
+
+      .btn-secondary:hover {
+        background: #f8f9fa;
+      }
+
+      .hero-visual {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        height: 400px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #5a6c7d;
+        font-size: 18px;
+      }
+
+      .section {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 100px 40px;
+      }
+
+      .section-title {
+        font-size: 36px;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 20px;
+        letter-spacing: -0.5px;
+      }
+
+      .section-subtitle {
+        font-size: 18px;
+        color: #5a6c7d;
+        margin-bottom: 60px;
+        max-width: 800px;
+      }
+
+      .problem-section {
+        background: #f8f9fa;
+      }
+
+      .problem-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        margin-top: 60px;
+      }
+
+      .problem-card {
+        background: white;
+        padding: 40px;
+        border-radius: 8px;
+        border: 1px solid #e8e8e8;
+      }
+
+      .problem-card h3 {
+        font-size: 24px;
+        color: #1a1a1a;
+        margin-bottom: 20px;
+        font-weight: 600;
+      }
+
+      .problem-card ul {
+        list-style: none;
+      }
+
+      .problem-card li {
+        padding: 12px 0;
+        color: #5a6c7d;
+        border-bottom: 1px solid #f0f0f0;
+        font-size: 16px;
+      }
+
+      .problem-card li:last-child {
+        border-bottom: none;
+      }
+
+      .solution-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+        margin-top: 60px;
+      }
+
+      .solution-item {
+        text-align: center;
+      }
+
+      .solution-icon {
+        width: 80px;
+        height: 80px;
+        background: #f8f9fa;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 24px;
+        font-size: 32px;
+        color: #4a90e2;
+        border: 2px solid #e8e8e8;
+      }
+
+      .solution-item h3 {
+        font-size: 20px;
+        color: #1a1a1a;
+        margin-bottom: 12px;
+        font-weight: 600;
+      }
+
+      .solution-item p {
+        color: #5a6c7d;
+        font-size: 15px;
+        line-height: 1.6;
+      }
+
+      .features-detailed {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        margin-top: 60px;
+      }
+
+      .feature-block {
+        padding: 40px;
+        background: white;
+        border-left: 4px solid #4a90e2;
+      }
+
+      .feature-block h3 {
+        font-size: 22px;
+        color: #1a1a1a;
+        margin-bottom: 16px;
+        font-weight: 600;
+      }
+
+      .feature-block p {
+        color: #5a6c7d;
+        font-size: 16px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+      }
+
+      .feature-list {
+        list-style: none;
+      }
+
+      .feature-list li {
+        padding: 8px 0;
+        color: #5a6c7d;
+        font-size: 15px;
+      }
+
+      .feature-list li:before {
+        content: "•";
+        color: #4a90e2;
+        font-weight: bold;
+        display: inline-block;
+        width: 20px;
+      }
+
+      .pricing-section {
+        background: #f8f9fa;
+      }
+
+      .pricing-simple {
+        max-width: 700px;
+        margin: 60px auto 0;
+        background: white;
+        padding: 60px;
+        border-radius: 8px;
+        text-align: center;
+        border: 1px solid #e8e8e8;
+      }
+
+      .pricing-simple h3 {
+        font-size: 28px;
+        color: #1a1a1a;
+        margin-bottom: 16px;
+        font-weight: 600;
+      }
+
+      .pricing-amount {
+        font-size: 56px;
+        color: #4a90e2;
+        font-weight: 700;
+        margin: 30px 0 16px;
+        letter-spacing: -2px;
+      }
+
+      .pricing-detail {
+        font-size: 18px;
+        color: #5a6c7d;
+        margin-bottom: 40px;
+      }
+
+      .cta-section {
+        text-align: center;
+        padding: 100px 40px;
+        background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+        color: white;
+      }
+
+      .cta-section h2 {
+        font-size: 42px;
+        margin-bottom: 20px;
+        font-weight: 700;
+      }
+
+      .cta-section p {
+        font-size: 20px;
+        margin-bottom: 40px;
+        opacity: 0.95;
+      }
+
+      .cta-section .btn-primary {
+        background: white;
+        color: #4a90e2;
+        border-color: white;
+      }
+
+      .cta-section .btn-primary:hover {
+        background: #f8f9fa;
+      }
+
+      footer {
+        background: #1a1a1a;
+        color: #8a8a8a;
+        padding: 60px 40px 40px;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 60px;
+        margin-bottom: 40px;
+      }
+
+      .footer-section h4 {
+        color: white;
+        margin-bottom: 20px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .footer-section p,
+      .footer-section a {
+        color: #8a8a8a;
+        text-decoration: none;
+        display: block;
+        margin-bottom: 10px;
+        font-size: 14px;
+      }
+
+      .footer-section a:hover {
+        color: #4a90e2;
+      }
+
+      .footer-bottom {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding-top: 30px;
+        border-top: 1px solid #333;
+        text-align: center;
+        font-size: 14px;
+      }
+
+      @media (max-width: 968px) {
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 40px;
+          padding: 80px 40px;
+        }
+
+        .hero-visual {
+          height: 300px;
+        }
+
+        .problem-grid,
+        .features-detailed {
+          grid-template-columns: 1fr;
+        }
+
+        .solution-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-content {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+
+        .nav-links {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo">GymColombia</div>
+        <div class="nav-links">
+          <a href="#problema">El Problema</a>
+          <a href="#solucion">Nuestra Solución</a>
+          <a href="#funcionalidades">Funcionalidades</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Gestión integral para gimnasios modernos</h1>
+        <p>
+          Una plataforma completa que conecta a tus usuarios con herramientas de
+          seguimiento personalizado mientras optimizas la administración de tu
+          negocio.
+        </p>
+        <div class="cta-group">
+          <a href="#" class="btn btn-primary">App para Usuarios</a>
+          <a href="#" class="btn btn-secondary">Panel Administrativo</a>
+        </div>
+      </div>
+      <div class="hero-visual">Visualización de la plataforma</div>
+    </section>
+
+    <section class="section problem-section" id="problema">
+      <h2 class="section-title">El desafío de la industria fitness</h2>
+      <p class="section-subtitle">
+        Los gimnasios enfrentan una problemática multidimensional que afecta
+        tanto a usuarios como a administradores, limitando el crecimiento y la
+        experiencia del servicio.
+      </p>
+
+      <div class="problem-grid">
+        <div class="problem-card">
+          <h3>Desafíos para usuarios</h3>
+          <ul>
+            <li>Falta de atención personalizada durante horas pico</li>
+            <li>Ausencia de herramientas para autogestionar rutinas</li>
+            <li>Sin mecanismos claros de seguimiento de progreso</li>
+            <li>Dificultad para mantener la motivación y constancia</li>
+            <li>Dependencia excesiva del personal del gimnasio</li>
+            <li>Altas tasas de abandono en los primeros meses</li>
+          </ul>
+        </div>
+
+        <div class="problem-card">
+          <h3>Desafíos para administradores</h3>
+          <ul>
+            <li>Carencia de sistemas tecnológicos modernos</li>
+            <li>Control manual de suscripciones y pagos</li>
+            <li>Desorden administrativo y errores humanos</li>
+            <li>Sin datos para decisiones estratégicas</li>
+            <li>Imposibilidad de predecir patrones de afluencia</li>
+            <li>Pérdidas por renovaciones no gestionadas</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="solucion">
+      <h2 class="section-title">Una solución diseñada para ambos</h2>
+      <p class="section-subtitle">
+        GymColombia resuelve la desconexión entre las necesidades de experiencia
+        personalizada de los usuarios y la eficiencia operativa que requieren
+        los administradores.
+      </p>
+
+      <div class="solution-grid">
+        <div class="solution-item">
+          <div class="solution-icon">01</div>
+          <h3>Seguimiento Personalizado</h3>
+          <p>
+            Rutinas adaptadas a objetivos individuales con registro sistemático
+            de progreso y métricas de desempeño.
+          </p>
+        </div>
+
+        <div class="solution-item">
+          <div class="solution-icon">02</div>
+          <h3>Gestión Centralizada</h3>
+          <p>
+            Control completo de usuarios, suscripciones, pagos y accesos desde
+            un único panel administrativo.
+          </p>
+        </div>
+
+        <div class="solution-item">
+          <div class="solution-icon">03</div>
+          <h3>Inteligencia de Datos</h3>
+          <p>
+            Reportes automáticos y análisis en tiempo real para decisiones
+            basadas en información concreta.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background: #f8f9fa" id="funcionalidades">
+      <h2 class="section-title">Funcionalidades principales</h2>
+
+      <div class="features-detailed">
+        <div class="feature-block">
+          <h3>Para tus usuarios</h3>
+          <p>
+            Democratiza el acceso a planes de entrenamiento estructurados que
+            antes solo estaban disponibles mediante entrenamientos personales
+            costosos.
+          </p>
+          <ul class="feature-list">
+            <li>Rutinas personalizadas según objetivos específicos</li>
+            <li>Registro detallado de ejercicios, series y repeticiones</li>
+            <li>Historial completo de entrenamientos</li>
+            <li>Visualización clara de avances y progreso</li>
+            <li>Recordatorios inteligentes adaptados a patrones</li>
+            <li>Autonomía total en la gestión del entrenamiento</li>
+          </ul>
+        </div>
+
+        <div class="feature-block">
+          <h3>Para tu administración</h3>
+          <p>
+            Elimina la dependencia de sistemas fragmentados y registros manuales
+            propensos a errores, centralizando toda la operación.
+          </p>
+          <ul class="feature-list">
+            <li>Gestión completa de usuarios y datos personales</li>
+            <li>Control automático de suscripciones y vencimientos</li>
+            <li>Alertas proactivas para renovaciones</li>
+            <li>Supervisión de roles y permisos del personal</li>
+            <li>Reportes detallados de pagos y flujo de caja</li>
+            <li>Trazabilidad completa de acciones en el sistema</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pricing-section">
+      <h2 class="section-title">Modelo de inversión transparente</h2>
+      <p class="section-subtitle">
+        Paga únicamente por cada usuario activo en tu gimnasio. Sin costos
+        ocultos, sin planes complicados.
+      </p>
+
+      <div class="pricing-simple">
+        <h3>Precio por usuario activo</h3>
+        <div class="pricing-amount">$1-3 USD</div>
+        <div class="pricing-detail">Por cada cliente inscrito mensualmente</div>
+        <p style="color: #5a6c7d; font-size: 15px; line-height: 1.7">
+          Incluye acceso completo a la aplicación móvil para todos tus usuarios,
+          panel administrativo sin restricciones, soporte técnico continuo,
+          actualizaciones automáticas y escalabilidad según tu crecimiento. Sin
+          costos de implementación inicial.
+        </p>
+      </div>
+    </section>
+
+    <section class="cta-section" id="contacto">
+      <h2>Transforma la experiencia de tu gimnasio</h2>
+      <p>
+        Mejora la satisfacción de tus clientes mientras incrementas la
+        eficiencia operativa y rentabilidad de tu negocio.
+      </p>
+    </section>
+
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>GymColombia</h4>
+          <p>
+            Plataforma integral de gestión diseñada específicamente para
+            gimnasios colombianos que buscan modernizar sus operaciones y
+            mejorar la experiencia de sus usuarios.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h4>Producto</h4>
+          <a href="#">App para Usuarios</a>
+          <a href="#">Panel Administrativo</a>
+          <a href="#">Funcionalidades</a>
+          <a href="#">Precios</a>
+        </div>
+        <div class="footer-section">
+          <h4>Contacto</h4>
+          <a href="mailto:contacto@gymcolombia.com">contacto@gymcolombia.com</a>
+          <a href="tel:+573001234567">+57 300 123 4567</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 GymColombia. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+  </body>
+</html>
